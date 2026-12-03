@@ -4,6 +4,7 @@ import { reportCommunityMapPlay } from './communityMaps';
 import { initMapSelector } from './mapSelector';
 import options from './options';
 import { Roulette } from './roulette';
+import { initExcelImport } from './excelImport';
 
 // 어떤 버전이 실제로 돌고 있는지 관측한다. 옛 서비스워커에 고착된 클라이언트는
 // 이 코드가 없는 번들을 쓰므로 이벤트를 보내지 않는다. 즉 전체 pageview 대비
@@ -104,3 +105,16 @@ function once(fn: () => void): () => void {
     }
   },
 };
+// MyRoulette 엑셀 불러오기 기능 초기화
+function startExcelImport(): void {
+  const roulette = (window as any).roulette;
+
+  if (!roulette || !roulette.isReady) {
+    setTimeout(startExcelImport, 100);
+    return;
+  }
+
+  initExcelImport();
+}
+
+window.addEventListener('load', startExcelImport);

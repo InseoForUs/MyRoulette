@@ -19,6 +19,7 @@
     "mock-ads": "node scripts/mock-ads.mjs"
   },
   "dependencies": {
-    "box2d-wasm": "^7.0.0"
+    "box2d-wasm": "^7.0.0",
+    "exceljs": "4.4.0"
   }
 }
